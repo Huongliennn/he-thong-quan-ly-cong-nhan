@@ -1,0 +1,30 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: lien_workers
+      MYSQL_USER: lien
+      MYSQL_PASSWORD: ${DB_PASSWORD:-lien_local_123}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_local_123}
+    volumes:
+      - lien_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  web:
+    build: .
+    ports:
+      - "8081:8081"
+    environment:
+      DB_URL: jdbc:mysql://db:3306/lien_workers?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Bangkok
+      DB_USERNAME: lien
+      DB_PASSWORD: ${DB_PASSWORD:-lien_local_123}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-nhansu}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Lien@12345}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  lien_mysql:
