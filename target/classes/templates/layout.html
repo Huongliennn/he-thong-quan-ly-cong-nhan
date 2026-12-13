@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="vi" xmlns:th="http://www.thymeleaf.org"><head th:fragment="head(title)"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${title} + ' · Liên HR'">Liên HR</title><link rel="stylesheet" th:href="@{/style.css}"></head><body><aside th:fragment="nav" class="sidebar">
+  <a class="brand" th:href="@{/portal}"><span class="logo">L</span> Liên HR</a>
+  <small>KHÔNG GIAN LÀM VIỆC</small>
+  <nav class="main-menu" aria-label="Điều hướng chính">
+    <a class="menu-home" th:href="@{/portal}" th:classappend="${menuActive == 'overview'} ? 'active'" th:attr="aria-current=${menuActive == 'overview' ? 'page' : null}">Tổng quan</a>
+    <details class="menu-group" th:if="${menuHr}" th:open="${menuActive == 'workers' || menuActive == 'departments' || menuActive == 'contracts'}">
+      <summary>Quản lý nhân sự</summary>
+      <div class="submenu">
+        <a th:href="@{/workers}" th:classappend="${menuActive == 'workers'} ? 'active'" th:attr="aria-current=${menuActive == 'workers' ? 'page' : null}">Hồ sơ công nhân</a>
+        <a th:href="@{/departments}" th:classappend="${menuActive == 'departments'} ? 'active'" th:attr="aria-current=${menuActive == 'departments' ? 'page' : null}">Phòng ban / Phân xưởng</a>
+        <a th:href="@{/portal(tab='contracts')}" th:classappend="${menuActive == 'contracts'} ? 'active'" th:attr="aria-current=${menuActive == 'contracts' ? 'page' : null}">Hợp đồng &amp; Đơn giá</a>
+      </div>
+    </details>
+    <details class="menu-group" th:open="${menuActive == 'shifts' || menuActive == 'attendance' || menuActive == 'requests'}">
+      <summary>Công việc &amp; Chấm công</summary>
+      <div class="submenu">
+        <a th:href="@{/portal(tab='shifts')}" th:classappend="${menuActive == 'shifts'} ? 'active'" th:attr="aria-current=${menuActive == 'shifts' ? 'page' : null}">Lịch làm việc / Phân ca</a>
+        <a th:href="@{/portal(tab='attendance')}" th:classappend="${menuActive == 'attendance'} ? 'active'" th:attr="aria-current=${menuActive == 'attendance' ? 'page' : null}">Chấm công &amp; Sản lượng</a>
+        <a th:href="@{/portal(tab='requests')}" th:classappend="${menuActive == 'requests'} ? 'active'" th:attr="aria-current=${menuActive == 'requests' ? 'page' : null}">Đơn từ &amp; Phê duyệt</a>
+      </div>
+    </details>
+    <details class="menu-group" th:open="${menuActive == 'payroll' || menuActive == 'reports'}">
+      <summary>Lương &amp; Báo cáo</summary>
+      <div class="submenu">
+        <a th:href="@{/portal(tab='payroll')}" th:classappend="${menuActive == 'payroll'} ? 'active'" th:attr="aria-current=${menuActive == 'payroll' ? 'page' : null}">Bảng lương</a>
+        <a th:if="${menuHr}" th:href="@{/portal(tab='reports')}" th:classappend="${menuActive == 'reports'} ? 'active'" th:attr="aria-current=${menuActive == 'reports' ? 'page' : null}">Báo cáo &amp; Thống kê</a>
+      </div>
+    </details>
+    <details class="menu-group" th:open="${menuActive == 'accounts' || menuActive == 'profile'}">
+      <summary>Tài khoản &amp; Cá nhân</summary>
+      <div class="submenu">
+        <a th:if="${menuHr}" th:href="@{/portal(tab='accounts')}" th:classappend="${menuActive == 'accounts'} ? 'active'" th:attr="aria-current=${menuActive == 'accounts' ? 'page' : null}">Tài khoản &amp; Phân quyền</a>
+        <a th:href="@{/portal(tab='profile')}" th:classappend="${menuActive == 'profile'} ? 'active'" th:attr="aria-current=${menuActive == 'profile' ? 'page' : null}">Hồ sơ &amp; Đổi mật khẩu</a>
+      </div>
+    </details>
+  </nav>
+  <div class="account"><b th:text="${menuUsername}"></b><span th:text="${menuRole}"></span><form th:action="@{/logout}" method="post"><button class="secondary">Đăng xuất →</button></form></div>
+</aside><div th:fragment="messages"><p class="success" th:if="${success}" th:text="${success}"></p><p class="error" th:if="${error}" th:text="${error}"></p></div></body></html>
